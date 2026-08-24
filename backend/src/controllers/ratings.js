@@ -1,0 +1,3 @@
+import Rating from '../models/Rating.js'; import Ride from '../models/Ride.js';
+export async function createRating(req,res){const {rideId,ratedUserId,rating,comment}=req.body;const r=await Ride.findOne({_id:rideId,status:'completed',$or:[{riderId:req.user._id},{driverId:req.user._id}]});if(!r||![String(r.riderId),String(r.driverId)].includes(String(ratedUserId))||String(ratedUserId)===String(req.user._id))return res.status(400).json({message:'Rating only allowed for a completed shared trip'});const x=await Rating.create({rideId,raterId:req.user._id,ratedUserId,rating,comment});res.status(201).json(x)}
+export async function getRatings(req,res){res.json(await Rating.find({ratedUserId:req.params.userId}).sort({createdAt:-1}))}

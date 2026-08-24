@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "RideFlow Week 8 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "rideId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Rider One\", \"email\": \"rider@example.com\", \"password\": \"Test1234!\", \"role\": \"rider\"}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"rider@example.com\", \"password\": \"Test1234!\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Driver",
+      "item": [
+        {
+          "name": "Go Online",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/drivers/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"online\"}"
+            }
+          }
+        },
+        {
+          "name": "Update Location",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/drivers/location",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"coordinates\": [73.0479, 33.6844]}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rides",
+      "item": [
+        {
+          "name": "Request Ride",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/rides",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pickupLocation\": [73.048, 33.6845], \"dropoffLocation\": [73.06, 33.7], \"distanceKm\": 5, \"timeMin\": 15}"
+            }
+          }
+        },
+        {
+          "name": "Accept",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base}}/rides/{{rideId}}/accept"
+          }
+        },
+        {
+          "name": "Start Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base}}/transactions/{{rideId}}/start-trip"
+          }
+        },
+        {
+          "name": "Confirm Dropoff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base}}/transactions/{{rideId}}/confirm-dropoff"
+          }
+        },
+        {
+          "name": "History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base}}/rides/history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rating",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/ratings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rideId\": \"{{rideId}}\", \"ratedUserId\": \"USER_ID\", \"rating\": 5, \"comment\": \"Great trip\"}"
+        }
+      }
+    }
+  ]
+}

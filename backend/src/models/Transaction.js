@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({rideId:{type:mongoose.Schema.Types.ObjectId,ref:'Ride',required:true,unique:true},riderId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},driverId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},amount:{type:Number,required:true},escrowStatus:{type:String,enum:['held','released','refunded'],default:'held'},cancellationFeeApplied:{type:Boolean,default:false},disputeStatus:{type:String,enum:['none','open','resolved'],default:'none'}},{timestamps:true});
+export default mongoose.model('Transaction',schema);

@@ -1,0 +1,2 @@
+import React from'react';import{MapContainer,TileLayer,Marker,Popup}from'react-leaflet';import'leaflet/dist/leaflet.css';
+export default function Map({driverLocation}){const center=driverLocation?[driverLocation[1],driverLocation[0]]:[33.6844,73.0479];return <MapContainer center={center} zoom={13} style={{height:320,width:'100%'}}><TileLayer attribution="© OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>{driverLocation&&<Marker position={[driverLocation[1],driverLocation[0]]}><Popup>Driver live location</Popup></Marker>}</MapContainer>}

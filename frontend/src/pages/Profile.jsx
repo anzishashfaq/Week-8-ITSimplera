@@ -1,0 +1,1 @@
+import React,{useEffect,useState}from'react';import{useAuth}from'../context/AuthContext';export default function Profile(){const{api}=useAuth();const[u,setU]=useState({});useEffect(()=>{api.get('/users/profile').then(x=>setU(x.data))},[]);return <main className="card"><h1>My Profile</h1><p><b>Name:</b> {u.name}</p><p><b>Email:</b> {u.email}</p><p><b>Role:</b> {u.role}</p></main>}

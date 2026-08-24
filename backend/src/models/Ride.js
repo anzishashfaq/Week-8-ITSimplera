@@ -1,0 +1,4 @@
+import mongoose from 'mongoose';
+const point={type:{type:String,enum:['Point'],default:'Point'},coordinates:{type:[Number],required:true}};
+const schema=new mongoose.Schema({riderId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},driverId:{type:mongoose.Schema.Types.ObjectId,ref:'User',default:null},pickupLocation:point,dropoffLocation:point,status:{type:String,enum:['requested','matched','accepted','in_progress','completed','cancelled'],default:'requested'},surgeMultiplier:{type:Number,default:1},fare:{type:Number,required:true},requestedAt:{type:Date,default:Date.now},matchedAt:Date,startedAt:Date,completedAt:Date,cancelledAt:Date,cancelledBy:String,etaMinutes:Number},{timestamps:true});
+schema.index({pickupLocation:'2dsphere'}); export default mongoose.model('Ride',schema);

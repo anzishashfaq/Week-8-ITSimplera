@@ -1,0 +1,11 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: rideflow-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - rideflow-data:/data/db
+volumes:
+  rideflow-data:

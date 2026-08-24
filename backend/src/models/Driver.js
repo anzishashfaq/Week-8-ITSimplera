@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,unique:true},vehicleInfo:{make:String,model:String,plateNumber:String,color:String},status:{type:String,enum:['offline','online','busy'],default:'offline'},currentLocation:{type:{type:String,enum:['Point'],default:'Point'},coordinates:{type:[Number],default:[0,0]}},lastLocationUpdate:Date,currentRideId:{type:mongoose.Schema.Types.ObjectId,ref:'Ride',default:null}},{timestamps:true});
+schema.index({currentLocation:'2dsphere'}); export default mongoose.model('Driver',schema);
